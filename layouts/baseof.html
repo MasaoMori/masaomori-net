@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ .Params.langcode | default "ja" }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ .Title }} | {{ site.Title }}</title>
+<meta name="description" content="{{ .Params.description | default site.Params.description | plainify | truncate 160 }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{ with .Params.japanese_url }}<link rel="alternate" hreflang="ja" href="{{ . | absURL }}"><link rel="alternate" hreflang="en" href="{{ $.Params.english_url | absURL }}">{{ end }}
+<link rel="icon" type="image/svg+xml" href="{{ "/assets/favicon.svg" | relURL }}">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="{{ "/assets/css/site.css" | relURL }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "/feed.xml" | relURL }}">
+<script>window.siteBase={{ (urls.Parse site.Home.RelPermalink).Path | strings.TrimSuffix "/" | jsonify }};</script>
+<script src="{{ "/assets/js/site.js" | relURL }}" defer></script>
+<script src="{{ "/assets/js/theme.js" | relURL }}" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">本文へ移動</a>
+<div class="top"><div class="bar">
+<a class="brand" href="{{ "/" | relURL }}">Data Science <i>&amp;</i> Institutional Research</a>
+<nav class="main-nav" aria-label="メインメニュー">{{ range hugo.Data.navigation }}<a href="{{ .url | relURL }}">{{ .title }}</a>{{ end }}<a href="{{ "/archives/" | relURL }}">記事一覧</a><a href="{{ "/search/" | relURL }}">検索</a></nav>
+{{ with .Params.japanese_url }}<span class="lang-switch"><a href="{{ . | relURL }}" lang="ja">日本語</a> / <a href="{{ $.Params.english_url | relURL }}" lang="en">English</a></span>{{ end }}
+<button type="button" id="theme-toggle" aria-label="テーマ切替">◐ テーマ</button>
+</div></div>
+<div class="wrap">
+<main id="content">{{ block "main" . }}{{ end }}</main>
+</div>
+<footer class="site-footer"><div class="foot-grid">
+<section><h2>ABOUT</h2><p><strong>森 雅生</strong><br>大学IR実務家・研究者<br><a href="{{ "/cv/" | relURL }}">プロフィール →</a></p></section>
+<section><h2>CATEGORIES</h2><ul>{{ range hugo.Data.categories }}<li><a href="{{ .url | relURL }}">{{ .title }}</a></li>{{ end }}</ul></section>
+<section><h2>LINKS</h2><ul><li><a href="http://mjir.info/">大学情報・機関調査研究集会</a></li><li><a href="{{ "/events/" | relURL }}">過去のイベント</a></li><li><a href="{{ "/大学irカリキュラム教材/" | relURL }}">大学IRカリキュラム教材</a></li></ul></section>
+</div><p class="copy">© Masao Mori · <a href="{{ "/feed.xml" | relURL }}">RSS</a></p></footer>
+</body></html>

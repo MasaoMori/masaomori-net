@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate a built Jekyll site; Python standard library only. No network requests."""
+"""Validate a built Hugo site; Python standard library only. No network requests."""
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urljoin,urlsplit,unquote
@@ -27,7 +27,7 @@ def validate(root,base=''):
   return p
  for p in htmlfiles:
   text=p.read_text()
-  if '{{' in text or '{%' in text:errors.append({'file':str(p.relative_to(root)),'issue':'Unrendered Liquid'})
+  if '{{' in text or '{%' in text:errors.append({'file':str(p.relative_to(root)),'issue':'Unrendered template'})
   docs[p]=Document(text)
  for p,d in docs.items():
   rel='/'+p.relative_to(root).as_posix();url=rel.removesuffix('index.html') if rel.endswith('/index.html') else rel

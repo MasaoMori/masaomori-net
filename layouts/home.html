@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $pages := where site.RegularPages "Params.layout" "in" (slice "page" "post") }}
+<section class="hero"><h1>{{ .Title }}</h1><p>{{ site.Params.description }}</p>
+<div class="stats"><div><b>{{ len $posts }}</b><span>POSTS</span></div><div><b>{{ len $pages }}</b><span>PAGES</span></div><div><b>{{ len hugo.Data.categories }}</b><span>CATEGORIES</span></div></div></section>
+<div class="chips"><a href="{{ "/archives/" | relURL }}" class="on">すべて</a>{{ range hugo.Data.categories }}<a href="{{ .url | relURL }}">{{ .title }}</a>{{ end }}</div>
+{{ .Content }}
+{{ end }}

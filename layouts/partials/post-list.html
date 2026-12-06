@@ -1,0 +1,23 @@
+{{- $page := .page -}}
+{{- $items := (where site.RegularPages "Section" "posts").ByDate.Reverse -}}
+{{- if .events -}}{{- $items = sort (where (where site.RegularPages "Params.content_type" "tribe_events") "Params.langcode" "ja") "Date" "desc" -}}{{- end -}}
+{{- $cat := $page.Params.archive_category -}}
+{{- $prefix := $page.Params.date_prefix -}}
+{{- $shown := 0 -}}
+<div class="article-list">
+{{- range $items }}
+  {{- $show := true -}}
+  {{- if and $cat (not (in (.Params.categories | default slice) $cat)) }}{{ $show = false }}{{ end -}}
+  {{- if and $prefix (not (strings.HasPrefix (.Date.Format "2006-01-02") $prefix)) }}{{ $show = false }}{{ end -}}
+  {{- if $show }}
+    {{- $shown = add $shown 1 }}
+    <article class="article-summary">
+      <time class="mono">{{ .Date.Format "2006-01-02" }}</time>
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p>{{ .Plain | htmlUnescape | replaceRE "\\s+" " " | truncate 139 "…" }}</p>
+      <div class="tags">{{ delimit .Params.categories " / " }}</div>
+    </article>
+  {{- end }}
+{{- end }}
+{{- if eq $shown 0 }}<p>公開記事はありません。</p>{{ end }}
+</div>

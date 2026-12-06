@@ -1,0 +1,1 @@
+{{ define "main" }}<div class="layout{{ if not (strings.Contains .TableOfContents "<li>") }} no-toc{{ end }}"><article class="entry"><h1>{{ .Title }}</h1><div class="entry-content">{{ .Content }}</div></article>{{ with .TableOfContents }}{{ if strings.Contains . "<li>" }}<div class="toc"><b>ON THIS PAGE</b>{{ . }}</div>{{ end }}{{ end }}</div>{{ end }}

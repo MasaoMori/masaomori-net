@@ -1,0 +1,6 @@
+[
+{{- $first := true }}
+{{- range sort (where .Site.Pages "Params.searchable" true) "Date" }}{{ if .IsPage }}{{ if not $first }},{{ end }}{{ $first = false }}
+  {"title": {{ .Title | jsonify }}, "url": {{ .RelPermalink | jsonify }}, "text": {{ .Plain | htmlUnescape | replaceRE "\\s+" " " | jsonify }}, "date": {{ if .Date.IsZero }}""{{ else }}{{ .Date.Format "2006-01-02" | jsonify }}{{ end }}, "type": {{ .Params.content_type | default "post" | jsonify }}}
+{{- end }}{{ end }}
+]

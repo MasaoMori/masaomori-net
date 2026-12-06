@@ -1,0 +1,9 @@
+{{- $src := .Get "src" | default (.Get 0) -}}
+{{- if not (strings.HasPrefix $src "https://") }}{{ errorf "embed: src must start with https:// (%s)" .Position }}{{ end -}}
+{{- $title := .Get "title" | default "埋め込みコンテンツ" -}}
+{{- $height := .Get "height" | default "600" -}}
+{{- $ratio := .Get "ratio" -}}
+<figure class="embed"{{ with $ratio }} style="--ratio:{{ . }}"{{ end }}>
+<div class="embed-frame{{ if $ratio }} has-ratio{{ end }}"><iframe src="{{ $src }}" title="{{ $title }}" loading="lazy" referrerpolicy="no-referrer" allowfullscreen sandbox="allow-scripts allow-same-origin allow-popups allow-forms"{{ if not $ratio }} height="{{ $height }}"{{ end }}></iframe></div>
+<figcaption><a href="{{ $src }}" rel="noopener noreferrer" target="_blank">{{ $title }}を新しいタブで開く ↗</a></figcaption>
+</figure>
