@@ -61,4 +61,3 @@ content_type: "post"
 - 一覧（`/archives/`、カテゴリ・日付別）は `{{< post-list >}}`、検索フォームは `{{< search-form >}}` で表示します。
 - 本文の注意書きは `<blockquote class="archive-notice" role="note">` を使います。画像サイズなどが必要なときは生HTMLの `<img>` を併用できます。
 - デザインはダッシュボード風（ライト/ダーク自動切替、右上の「テーマ」ボタンで手動切替）です。
-- iframe等の埋め込みは、本文に `<iframe>` を直接書けます（`markup.goldmark.renderer.unsafe = true`）。
