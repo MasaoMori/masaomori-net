@@ -1,0 +1,41 @@
+baseURL = "https://masaomori.net/"
+title = "Data Science & Institutional Research"
+locale = "ja"
+defaultContentLanguage = "ja"
+timeZone = "Asia/Tokyo"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "section"]
+disablePathToLower = true
+removePathAccents = false
+enableEmoji = false
+buildFuture = false
+ignoreLogs = ["warning-goldmark-raw-html"]
+
+[params]
+  description = "大学IR実務家・研究者 森 雅生のブログ"
+
+[markup.goldmark.renderer]
+  unsafe = true
+[markup.goldmark.extensions]
+  typographer = false
+[markup.goldmark.parser]
+  autoHeadingID = true
+
+[services.rss]
+  limit = -1
+
+[outputFormats.RSS]
+  baseName = "feed"
+[outputFormats.Search]
+  baseName = "search"
+  path = "assets"
+  mediaType = "application/json"
+  isPlainText = true
+  notAlternative = true
+
+[outputs]
+  home = ["HTML", "RSS", "Search"]
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
